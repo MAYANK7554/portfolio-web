@@ -387,11 +387,18 @@ function projectHTML(p) {
   const study = p.study ? `<section class="study"><h3>Key results</h3><p class="finding">${esc(p.study.headline)}</p><p>${esc(p.study.description)}</p><table aria-label="Pooled sentiment and next-day return correlations"><thead><tr><th scope="col">Run window</th><th scope="col">r</th><th scope="col">p-value</th><th scope="col">n</th></tr></thead><tbody>${p.study.rows.map(r => `<tr>${r.map(v => `<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></section>` : "";
   const problem = p.problem ? `<h3>The problem</h3><p class="project-problem">${esc(p.problem)}</p>` : "";
   const extra = (p.sections || []).map(section => `<h3>${esc(section.title)}</h3><ul class="built">${section.items.map(item => `<li>${esc(item)}</li>`).join("")}</ul>`).join("");
+  const walkthrough = p.id === "circular-chain" ? `<iframe
+      src="https://www.youtube-nocookie.com/embed/Gks0kqMJsMQ"
+      title="CircularChain project walkthrough"
+      style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0"
+      loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+      allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    <div class="ctas"><a class="btn" href="https://youtu.be/Gks0kqMJsMQ" target="_blank" rel="noopener">Watch on YouTube</a></div>` : `<p class="note">Detailed walkthrough coming soon.</p>`;
   return `<h2>${esc(p.title)}</h2><p class="lede">${esc(p.sum)}</p>${chips(p.stack)}
     <div class="ctas">${live}<a class="btn" href="${esc(p.code || GH)}" target="_blank" rel="noopener">View code on GitHub</a></div>
     ${m}${study}${problem}<h3>What I built</h3><ul class="built">${p.built.map(b => `<li>${esc(b)}</li>`).join("")}</ul>
     <h3>How it works</h3><ol class="steps">${p.steps.map(s => `<li><span>${esc(s)}</span></li>`).join("")}</ol>
-    ${extra}<h3>Project walkthrough</h3><p class="note">Detailed walkthrough coming soon.</p>`;
+    ${extra}<h3>Project walkthrough</h3>${walkthrough}`;
 }
 const tilt = [-2.5, 2, -1.5, 2.5];
 function panelHTML(id) {
