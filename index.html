@@ -187,6 +187,7 @@ a{color:inherit}
    live:  your deployed demo URL, e.g. "https://hirematch.vercel.app"
    code:  the project's GitHub repo URL
    shots: image paths next to this file, e.g. "shots/hirematch-1.png"
+   video: a walkthrough MP4 next to this file, e.g. "hirematch-walkthrough.mp4"
    Certificates: the three supplied certificates are embedded as JPEG data URLs.
    Resume: save your PDF next to this file as resume.pdf
    Placeholder notes disappear on their own once a project's links and shots are filled in. */
@@ -194,7 +195,7 @@ const GH = "https://github.com/MAYANK7554", LI = "https://www.linkedin.com/in/ma
 const PROJECTS = [
   { id:"hirematch", title:"HireMatch",
     sum:"An AI resume-to-job matcher that ranks 2,000 real Naukri postings against a resume, using hybrid search and a tuned ranking model.",
-    stack:["Python","FastAPI","React","Tailwind","FAISS","Groq LLM"], live:"https://hirematch.mayanksingh.tech", code:"https://github.com/MAYANK7554/HireMatch", shots:["","",""],
+    stack:["Python","FastAPI","React","Tailwind","FAISS","Groq LLM"], live:"https://hirematch.mayanksingh.tech", code:"https://github.com/MAYANK7554/HireMatch", shots:["","",""], video:"hirematch-walkthrough.mp4", poster:"hirematch-walkthrough.jpg",
     built:["Hybrid search over 2,000 real Naukri job postings, combining keyword matching with FAISS embedding search.",
       "A ranking model that weighs 5 signals, with weights tuned on labelled data.",
       "LLM resume parsing and a tool-calling AI agent, with rule-based fallbacks so the app keeps working when the AI is down.",
@@ -393,7 +394,10 @@ function projectHTML(p) {
       style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0"
       loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
       allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-    <div class="ctas"><a class="btn" href="https://youtu.be/Gks0kqMJsMQ" target="_blank" rel="noopener">Watch on YouTube</a></div>` : `<p class="note">Detailed walkthrough coming soon.</p>`;
+    <div class="ctas"><a class="btn" href="https://youtu.be/Gks0kqMJsMQ" target="_blank" rel="noopener">Watch on YouTube</a></div>` : p.video ? `<video
+      src="${esc(p.video)}"${p.poster ? ` poster="${esc(p.poster)}"` : ""} title="${esc(p.title)} project walkthrough"
+      style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;background:#000"
+      controls playsinline preload="metadata"></video>` : `<p class="note">Detailed walkthrough coming soon.</p>`;
   return `<h2>${esc(p.title)}</h2><p class="lede">${esc(p.sum)}</p>${chips(p.stack)}
     <div class="ctas">${live}<a class="btn" href="${esc(p.code || GH)}" target="_blank" rel="noopener">View code on GitHub</a></div>
     ${m}${study}${problem}<h3>What I built</h3><ul class="built">${p.built.map(b => `<li>${esc(b)}</li>`).join("")}</ul>
